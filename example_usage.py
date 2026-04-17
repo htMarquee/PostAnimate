@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Example: programmatic usage of the poster animator library.
+"""Example: programmatic usage of the PostAnimate library.
 
-This script demonstrates how to use the poster_animator package as a library
+This script demonstrates how to use the postanimate package as a library
 in your own project, rather than through the CLI.
 """
 
 from pathlib import Path
 
-from poster_animator.animator import PosterAnimator
-from poster_animator.config import KlingConfig
-from poster_animator.image_prep import prepare_poster_image
-from poster_animator.loop_processor import create_seamless_loop
+from postanimate.animator import PosterAnimator
+from postanimate.config import Config
+from postanimate.image_prep import prepare_poster_image
+from postanimate.loop_processor import create_seamless_loop
 
 
 def example_full_pipeline():
     """Run the full pipeline: prep -> upload -> generate -> loop."""
-    config = KlingConfig.from_env()
+    config = Config.from_env()
     config.output_dir = Path("output")
 
     animator = PosterAnimator(config)
@@ -58,7 +58,7 @@ def example_loop_existing_video():
 
 def example_batch_processing():
     """Animate multiple posters in sequence."""
-    config = KlingConfig.from_env()
+    config = Config.from_env()
     config.output_dir = Path("output/batch")
     animator = PosterAnimator(config)
 

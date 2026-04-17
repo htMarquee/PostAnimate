@@ -1,7 +1,7 @@
-"""Post-processing to create seamlessly looping videos from Kling AI output.
+"""Post-processing to create seamlessly looping videos.
 
-Kling AI does not natively produce looping video. This module applies
-cross-fade blending to create a seamless loop from the generated clip.
+This module applies cross-fade blending or boomerang playback to create
+seamless loops from generated video clips.
 """
 
 import logging
@@ -34,7 +34,7 @@ def create_seamless_loop(
     of the clip with the first N seconds using opacity cross-fade.
 
     Args:
-        input_video: Path to the source video from Kling AI.
+        input_video: Path to the source video.
         output_video: Output path. If None, appends '_loop' to the input name.
         crossfade_duration: Seconds of cross-fade overlap for the loop point.
             Longer values create smoother transitions but reduce unique content.

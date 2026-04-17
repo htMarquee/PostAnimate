@@ -1,7 +1,7 @@
 """Image preparation utilities for poster animation.
 
-Handles resizing and padding poster images to appropriate dimensions for the
-Kling AI API while preserving the 27:40 movie poster aspect ratio.
+Handles resizing and padding poster images to appropriate dimensions for
+AI image-to-video APIs while preserving the 27:40 movie poster aspect ratio.
 """
 
 import logging
@@ -9,11 +9,11 @@ from pathlib import Path
 
 from PIL import Image
 
-from poster_animator.config import POSTER_WIDTH_INCHES, POSTER_HEIGHT_INCHES
+from postanimate.config import POSTER_WIDTH_INCHES, POSTER_HEIGHT_INCHES
 
 logger = logging.getLogger(__name__)
 
-# Kling AI recommended minimum dimension is 300px per side.
+# Recommended minimum dimension is 300px per side.
 # We target a resolution that balances quality with upload size.
 # Max recommended input: ~1920px on the long side.
 TARGET_LONG_SIDE = 1920
@@ -43,9 +43,9 @@ def prepare_poster_image(
     long_side: int = TARGET_LONG_SIDE,
     fit_mode: str = "contain",
 ) -> Path:
-    """Resize and prepare a poster image for the Kling AI API.
+    """Resize and prepare a poster image for AI image-to-video APIs.
 
-    Since the Kling image-to-video API derives output aspect ratio from the
+    Since the image-to-video API derives output aspect ratio from the
     input image, this function ensures the image matches the standard movie
     poster ratio (27:40) before submission.
 
